@@ -1,0 +1,1335 @@
+PROJECT: ACADÉ.MA
+FULL-STACK DEVELOPMENT, SQL DATABASE & AI EDUCATIONAL PLATFORM MASTER SPECIFICATION
+
+You are a senior full-stack software engineer, database architect, UI/UX designer, AI engineer and cybersecurity specialist.
+
+Build a complete, production-oriented Moroccan educational platform called:
+
+ACADÉ.MA
+
+The platform should provide the core educational management functionality students expect from Morocco's Massar system, combined with an advanced personal AI assistant and a complete educational ecosystem.
+
+It must be an independent product, not an official Ministry of Education application. Do not copy Massar's protected branding or claim an official connection.
+
+The goal is to create a significantly more intelligent, modern and personalized educational experience.
+
+The platform must be fully functional, database-connected, secure and responsive.
+
+Do not create only a visual prototype.
+
+1. TECHNOLOGY REQUIREMENTS
+
+Use the following technology stack where supported:
+
+FRONTEND:
+
+React or Next.js.
+TypeScript.
+Tailwind CSS.
+Responsive components.
+Modern animations.
+Reusable design system.
+
+DATABASE:
+
+PostgreSQL.
+Supabase if supported.
+SQL migrations.
+Foreign keys.
+Database indexes.
+Row-Level Security (RLS).
+
+BACKEND:
+
+Secure API endpoints.
+Server-side authentication.
+Authorization middleware.
+File upload handling.
+Background jobs.
+Notification scheduling.
+
+AI:
+
+LLM API integration.
+AI memory.
+AI conversation management.
+Image generation API.
+Video generation API.
+AI content moderation.
+
+OTHER SERVICES:
+
+Maps integration.
+Push notifications.
+Email notifications.
+WebRTC or LiveKit for virtual classrooms.
+Secure file storage.
+
+Never expose API keys in frontend code.
+
+If the platform uses Firebase instead of PostgreSQL, implement equivalent database security rules and preserve the same logical database structure.
+
+2. CRITICAL REQUIREMENT: MANDATORY STUDENT VERIFICATION
+
+THIS IS THE MOST IMPORTANT FUNCTIONAL REQUIREMENT.
+
+A student must not access the educational application before completing the required student registration and verification process.
+
+Creating an authentication account is allowed, but the student must remain locked out of all protected application features until verification is approved.
+
+2.1 Registration page
+
+Create a beautiful student registration page.
+
+Collect:
+
+PERSONAL INFORMATION:
+
+First name.
+Last name.
+Date of birth.
+Gender: Boy or Girl.
+Profile photograph.
+Email address.
+Phone number where required.
+Password.
+
+STUDENT INFORMATION:
+
+Massar code.
+Student ID or accepted school identification.
+Region.
+City.
+Exact school.
+School type.
+Educational level.
+Grade/class.
+Academic year.
+
+ACADEMIC INFORMATION:
+
+Current timetable.
+Examination timetable.
+Subject list.
+Current grades.
+Previous grades where available.
+Academic reports where available.
+Attendance records where available.
+Homework information where available.
+
+DOCUMENTS:
+
+Student identification document or school-issued proof.
+Student card where available.
+Academic documents.
+Timetable document or photograph.
+Examination timetable document or photograph.
+
+Allow PDF, JPG and PNG uploads.
+
+Collect only the information necessary for verification and the selected academic features. Protect sensitive documents and delete them according to the retention policy.
+
+2.2 Exact school identification
+
+The student must select their real school.
+
+Do not automatically assign the closest school.
+
+Provide a searchable database of Moroccan schools.
+
+Include all 12 Moroccan regions and their cities.
+
+The student must confirm their exact institution.
+
+2.3 Verification workflow
+
+Implement the following process:
+
+Student creates an account.
+Student authenticates.
+Student enters personal information.
+Student enters their Massar code.
+Student selects their exact school.
+Student provides their class and academic year.
+Student uploads required identification documents.
+Student uploads their timetable.
+Student uploads their examination timetable.
+Student supplies available academic information.
+System validates the information.
+School or authorized verification personnel review the submission when external verification is required.
+The account becomes verified only after successful checks.
+
+Verification statuses:
+
+NOT_STARTED.
+INCOMPLETE.
+PENDING.
+UNDER_REVIEW.
+VERIFIED.
+REJECTED.
+REQUIRES_CORRECTION.
+2.4 LOCK ALL PROTECTED FEATURES
+
+Before verification is complete, students cannot:
+
+Open the main student dashboard.
+Access grades.
+Access examination records.
+Use SKAI.
+Use SKAI CREATE.
+Generate images.
+Generate videos.
+Use FutureMe.
+Use My Week.
+Use Exam Guardian.
+Use the Pomodoro timer.
+Access virtual classrooms.
+Access private academic records.
+Access other protected student features.
+
+Display a verification screen explaining exactly what information is missing.
+
+After verification, unlock the authorized features automatically.
+
+The backend must enforce this restriction. Hiding buttons in the frontend is not sufficient.
+
+Use a server-side verification guard on every protected endpoint.
+
+2.5 Important identity protection
+
+Never match students by name alone.
+
+Never match students by city alone.
+
+Never match students by school name alone.
+
+Use a verified student identity, school association, academic year and authorized identifiers.
+
+Two students with identical names must have completely separate accounts and records.
+
+A student in Agadir must never see the grades of a student in Fes.
+
+3. REAL ACADEMIC DATA — NO DEMONSTRATION STUDENTS
+
+ABSOLUTELY FORBIDDEN:
+
+Random Moroccan student names.
+Random Massar codes.
+Fake grades.
+Fake examination results.
+Fake transcripts.
+Fake attendance records.
+Fake student photographs.
+Fake school assignments.
+Fake report cards.
+
+Never use realistic fabricated academic information in the real student dashboard.
+
+If no verified data exists, show:
+
+"Your academic records have not been connected yet."
+
+"Your school information is awaiting verification."
+
+"No verified examination schedule is available."
+
+Use clearly marked fictional data only in a completely isolated development environment.
+
+Never put demonstration data into production.
+
+4. MASSAR-STYLE ACADEMIC MANAGEMENT
+
+Create a comprehensive student management system.
+
+Student features
+Continuous assessment grades.
+Examination results.
+Semester averages.
+Academic history.
+Subject performance.
+Regional examination results where authorized.
+National examination results where authorized.
+Attendance.
+Absences.
+Timetables.
+Examination calendars.
+Homework.
+Academic reports.
+School announcements.
+Academic progress charts.
+Digital student ID.
+
+Grades must be connected to the correct student, subject, school and academic year.
+
+Support authorized data imports and teacher-entered records.
+
+Official Massar integration must only be implemented through authorized APIs or approved data-sharing arrangements.
+
+Never scrape protected accounts or ask students to provide their Massar passwords.
+
+Clearly distinguish verified official records from documents manually uploaded by students.
+
+5. SKAI — STUDENT KNOWLEDGE & ARTIFICIAL INTELLIGENCE
+
+Create the central AI assistant called SKAI.
+
+Its full name is:
+
+Student Knowledge & Artificial Intelligence.
+
+SKAI is a personal academic companion.
+
+It must remain locked until student verification is complete.
+
+Personalization
+
+Allow students to customize:
+
+Avatar.
+Presentation: Boy or Girl.
+Personality.
+Chat color.
+Chat theme.
+Conversation appearance.
+
+Personalities:
+
+Friendly.
+Funny and motivating.
+Calm and patient.
+Intelligent and analytical.
+Strict study coach.
+Professional.
+Creative.
+Supportive.
+
+SKAI's official name cannot be changed.
+
+AI conversation
+
+Create a premium WhatsApp-inspired interface.
+
+Features:
+
+Real-time messaging.
+Typing animation.
+Conversation history.
+Multiple conversations.
+File uploads.
+PDF analysis.
+Image uploads.
+Voice input.
+Conversation deletion.
+Search.
+Personalized AI memory.
+Academic intelligence
+
+With permission, SKAI can access the student's verified academic information.
+
+It can analyze:
+
+Grades.
+Academic averages.
+Timetable.
+Examinations.
+Homework.
+Attendance.
+Academic history.
+Weak subjects.
+Strong subjects.
+
+Examples:
+
+"What is my next examination?"
+
+"Explain my latest mathematics grade."
+
+"Make me a revision plan."
+
+"Which subject should I improve?"
+
+"Explain this physics lesson."
+
+"Create a quiz about biology."
+
+"Help me prepare for tomorrow."
+
+SKAI must never invent missing academic information.
+
+Language
+
+SKAI must support:
+
+English.
+French.
+Arabic.
+
+Moroccan Darija must not be offered as a selectable language.
+
+SKAI must follow the application language by default.
+
+AI restrictions
+
+SKAI must never use:
+
+Swear words.
+Profanity.
+Insults.
+Bullying.
+Harassment.
+Inappropriate language.
+
+These restrictions must remain active regardless of personality customization.
+
+Memory
+
+Students can:
+
+View memories.
+Delete memories.
+Edit memories.
+Disable memory.
+Delete conversations.
+
+Never share AI memories between different students.
+
+6. SKAI CREATE — IMAGE AND VIDEO GENERATION
+
+Create a complete creative studio.
+
+IMAGE GENERATION:
+
+Text-to-image.
+Educational illustrations.
+Realistic images.
+Anime.
+Cartoon.
+3D.
+Cinematic.
+Watercolor.
+Posters.
+Infographics.
+Diagrams.
+Image editing.
+Background replacement.
+Variations.
+
+VIDEO GENERATION:
+
+Text-to-video.
+Image-to-video.
+Animated lessons.
+Science explanations.
+Historical animations.
+Educational videos.
+Cinematic videos.
+Short animations.
+Video editing.
+Downloading.
+
+Allow direct requests inside SKAI conversations.
+
+Example:
+
+"SKAI, create an image explaining the human digestive system."
+
+"SKAI, make a video explaining photosynthesis."
+
+Include a private creative library.
+
+Allow:
+
+Save.
+Download.
+Delete.
+Rename.
+Favorite.
+Regenerate.
+
+Support continuous generation within actual API capacity and operational limits.
+
+Do not fake generation results.
+
+7. FUTUREME — CAREER PREDICTION
+
+Create a career discovery questionnaire with at least 100 questions.
+
+Analyze:
+
+Interests.
+Personality.
+Talents.
+Creativity.
+Logical reasoning.
+Mathematics.
+Sciences.
+Technology.
+Communication.
+Leadership.
+Entrepreneurship.
+Teamwork.
+Problem-solving.
+Professional interests.
+Values.
+Preferred work environments.
+
+Combine quiz answers with verified grades when available.
+
+Generate:
+
+Top 10 career recommendations.
+Compatibility estimates.
+Academic strengths.
+Subjects to improve.
+Suggested studies.
+University pathways.
+Career descriptions.
+Recommended skills.
+
+Never invent grades.
+
+Explain that career compatibility percentages are estimates, not guarantees.
+
+8. EXAM GUARDIAN
+
+Create an examination management system.
+
+Display:
+
+Examination subject.
+Date.
+Time.
+Classroom.
+Teacher where available.
+Topics.
+Countdown.
+Preparation status.
+
+Allow calendar views.
+
+Notifications
+
+Send one reminder every day during the seven days before an examination.
+
+For example:
+
+"Your mathematics examination is in 7 days. SKAI can help you prepare!"
+
+When clicked, the notification must open a SKAI conversation connected to that examination.
+
+SKAI must understand which examination triggered the notification.
+
+Support:
+
+Push notifications.
+In-app notifications.
+Email notifications where enabled.
+
+Prevent duplicate reminders.
+
+Update notifications when examination dates change.
+
+9. MY WEEK
+
+Create an intelligent weekly study planner.
+
+SKAI analyzes:
+
+School timetable.
+Examinations.
+Homework.
+Academic weaknesses.
+Available time.
+Sports.
+Personal activities.
+Rest periods.
+
+Generate personalized weekly schedules.
+
+Allow students to customize their activities.
+
+Include:
+
+Calendar.
+Daily planner.
+Weekly planner.
+Study tasks.
+Reminders.
+Completion tracking.
+Progress statistics.
+10. ACADE.MA FOCUS
+
+Create a customizable Pomodoro timer.
+
+Default:
+
+25 minutes study.
+5 minutes break.
+15–30 minutes long break.
+
+Allow complete customization.
+
+Include:
+
+Study sessions.
+Pause.
+Resume.
+Reset.
+Subject selection.
+Daily statistics.
+Weekly statistics.
+Monthly statistics.
+Study streaks.
+11. LOCATION AND SCHOOL DISCOVERY
+
+Allow optional location permission.
+
+Display:
+
+Nearby schools.
+School addresses.
+School types.
+Educational levels.
+Distances.
+Maps.
+School contact information.
+
+Support all Moroccan regions.
+
+Never automatically assign a school based on GPS.
+
+The student must select and confirm their real institution.
+
+12. SCHOOL TRANSPORTATION
+
+Create a school transportation section.
+
+Include:
+
+Nearby school buses.
+Transport providers.
+Bus routes.
+Pickup locations.
+Drop-off locations.
+Timetables.
+Live GPS tracking when available.
+Parent notifications.
+Route maps.
+
+Never display fabricated real-time bus locations.
+
+13. DIGITAL STUDENT ID
+
+Create a customizable student identity card.
+
+Display:
+
+Profile photograph.
+Full name.
+Verified Massar code.
+School.
+Region.
+City.
+Educational level.
+Class.
+Academic year.
+acade.ma student ID.
+Secure QR code.
+
+Allow PDF download.
+
+Only display a verified badge after successful identity verification.
+
+14. PARENTS, TEACHERS AND ADMINISTRATORS
+
+Create three separate role-based portals.
+
+PARENTS:
+
+Monitor grades.
+Monitor attendance.
+View timetables.
+Receive notifications.
+View examination schedules.
+Track authorized transportation.
+Communicate with teachers.
+Manage multiple children.
+
+TEACHERS:
+
+Manage classes.
+Enter grades.
+Record attendance.
+Assign homework.
+Create examinations.
+Generate quizzes.
+Manage timetables.
+Schedule virtual lessons.
+Communicate with parents.
+
+ADMINISTRATORS:
+
+Manage students.
+Manage teachers.
+Manage schools.
+Manage classes.
+Manage enrollment.
+Manage academic records.
+Manage announcements.
+Manage timetables.
+Manage examinations.
+Manage permissions.
+
+Never allow one school to access another school's private records.
+
+15. ACADE.MA LIVE — VIRTUAL CLASSROOM
+
+Create a Zoom-like online learning environment.
+
+Students can join authorized school lessons when physically absent.
+
+Features:
+
+Video meetings.
+Microphone.
+Camera.
+Screen sharing.
+Chat.
+Raise hand.
+Participant list.
+Digital whiteboard.
+Teacher presentations.
+PDFs.
+Online attendance.
+Reconnection.
+Authorized recordings.
+
+Teachers can create and schedule virtual classrooms.
+
+Students receive invitations.
+
+Use LiveKit, Jitsi or equivalent WebRTC technology.
+
+Require school authorization and appropriate recording consent.
+
+16. MULTILINGUAL INTERFACE
+
+The complete platform must support:
+
+ENGLISH. FRENCH. ARABIC.
+
+The landing page must display correctly in the selected language.
+
+When English is selected, every interface element must be in English.
+
+Never leave French labels in English mode.
+
+Implement centralized translations.
+
+Support Arabic RTL.
+
+Persist the selected language across sessions.
+
+Moroccan Darija must not be included as an application language.
+
+17. VISUAL DESIGN
+
+Create a premium modern interface.
+
+Brand:
+
+ACADÉ.MA
+
+Tagline:
+
+Your school. Your future. Your AI.
+
+SKAI tagline:
+
+Your personal intelligence. Your academic companion.
+
+Allow themes:
+
+Soft pink.
+Burgundy.
+Lavender.
+Baby blue.
+Cream.
+Sage green.
+Rose gold.
+Black.
+White.
+Custom colors.
+
+Include light and dark mode.
+
+Use elegant typography, rounded cards, subtle shadows, smooth animations and beautiful charts.
+
+SKAI animation
+
+Display:
+
+SKAI
+
+Student Knowledge & Artificial Intelligence
+
+student
+
+Animate the word student slowly, letter by letter:
+
+S St Stu Stud Stude Studen Student
+
+Use an elegant typing effect.
+
+18. HIGH-SECURITY REQUIREMENTS
+
+Implement:
+
+Secure authentication.
+Multi-factor authentication.
+Role-based access.
+Server-side authorization.
+PostgreSQL Row-Level Security.
+Encrypted sensitive information.
+Secure file storage.
+Session management.
+Audit logs.
+Rate limiting.
+Input validation.
+Secure API keys.
+Secure backups.
+Student data isolation.
+Guardian authorization.
+Account deletion.
+Consent management.
+
+Follow applicable Moroccan privacy and data protection requirements, including Law 09-08 and relevant CNDP requirements.
+
+Students' personal data must never be sold.
+
+Never allow SKAI to retrieve another student's private information.
+
+19. SQL DATABASE REQUIREMENTS
+
+Generate a complete PostgreSQL database.
+
+Use UUID primary keys.
+
+Use foreign keys and indexes.
+
+Use timestamps.
+
+Implement Row-Level Security.
+
+The following is the minimum required logical schema.
+
+Create and expand the schema as needed.
+
+SQL STARTER SCHEMA
+sql
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TYPE verification_status AS ENUM (
+  'NOT_STARTED',
+  'INCOMPLETE',
+  'PENDING',
+  'UNDER_REVIEW',
+  'VERIFIED',
+  'REJECTED',
+  'REQUIRES_CORRECTION'
+);
+
+CREATE TYPE user_role AS ENUM (
+  'STUDENT',
+  'PARENT',
+  'TEACHER',
+  'SCHOOL_ADMIN',
+  'SUPER_ADMIN'
+);
+
+CREATE TABLE schools (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  school_type TEXT,
+  region TEXT NOT NULL,
+  city TEXT NOT NULL,
+  address TEXT,
+  latitude DOUBLE PRECISION,
+  longitude DOUBLE PRECISION,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE profiles (
+  id UUID PRIMARY KEY REFERENCES auth.users(id)
+    ON DELETE CASCADE,
+  first_name TEXT NOT NULL,
+  last_name TEXT NOT NULL,
+  date_of_birth DATE,
+  gender TEXT CHECK (
+    gender IN ('BOY', 'GIRL')
+  ),
+  avatar_url TEXT,
+  preferred_language TEXT DEFAULT 'en',
+  role user_role NOT NULL DEFAULT 'STUDENT',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE students (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID UNIQUE NOT NULL REFERENCES profiles(id)
+    ON DELETE CASCADE,
+  school_id UUID REFERENCES schools(id),
+  massar_code_encrypted TEXT,
+  school_student_number TEXT,
+  educational_level TEXT,
+  class_name TEXT,
+  academic_year TEXT,
+  verification verification_status
+    DEFAULT 'NOT_STARTED',
+  verified_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE verification_submissions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  document_type TEXT NOT NULL,
+  secure_file_path TEXT NOT NULL,
+  verification_status verification_status
+    DEFAULT 'PENDING',
+  reviewer_id UUID REFERENCES profiles(id),
+  review_notes TEXT,
+  submitted_at TIMESTAMPTZ DEFAULT NOW(),
+  reviewed_at TIMESTAMPTZ
+);
+
+CREATE TABLE subjects (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  school_id UUID REFERENCES schools(id),
+  name TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE grades (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  subject_id UUID NOT NULL REFERENCES subjects(id),
+  academic_year TEXT NOT NULL,
+  assessment_name TEXT,
+  grade NUMERIC(6,2),
+  maximum_grade NUMERIC(6,2),
+  source_type TEXT NOT NULL,
+  is_verified BOOLEAN DEFAULT FALSE,
+  entered_by UUID REFERENCES profiles(id),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE timetables (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  subject_id UUID REFERENCES subjects(id),
+  day_of_week SMALLINT NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  classroom TEXT,
+  academic_year TEXT,
+  source_type TEXT NOT NULL,
+  is_verified BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE exams (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  subject_id UUID NOT NULL REFERENCES subjects(id),
+  title TEXT NOT NULL,
+  exam_date DATE NOT NULL,
+  start_time TIME,
+  end_time TIME,
+  classroom TEXT,
+  topics TEXT,
+  is_verified BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE attendance (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  attendance_date DATE NOT NULL,
+  status TEXT NOT NULL,
+  source_type TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE homework (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  subject_id UUID REFERENCES subjects(id),
+  title TEXT NOT NULL,
+  description TEXT,
+  due_date TIMESTAMPTZ,
+  completed BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE skai_preferences (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID UNIQUE NOT NULL REFERENCES students(id),
+  personality TEXT,
+  presentation TEXT CHECK (
+    presentation IN ('BOY', 'GIRL')
+  ),
+  theme TEXT,
+  memory_enabled BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE skai_conversations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  title TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE skai_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  conversation_id UUID NOT NULL
+    REFERENCES skai_conversations(id)
+    ON DELETE CASCADE,
+  sender TEXT NOT NULL,
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE skai_memories (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  memory_content TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE career_questions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  question TEXT NOT NULL,
+  category TEXT NOT NULL,
+  options JSONB NOT NULL
+);
+
+CREATE TABLE career_answers (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  question_id UUID NOT NULL REFERENCES career_questions(id),
+  answer JSONB NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE career_recommendations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  career_name TEXT NOT NULL,
+  compatibility_score NUMERIC(5,2),
+  explanation TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE study_tasks (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  title TEXT NOT NULL,
+  subject_id UUID REFERENCES subjects(id),
+  scheduled_at TIMESTAMPTZ,
+  completed BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE focus_sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  subject_id UUID REFERENCES subjects(id),
+  duration_minutes INTEGER NOT NULL,
+  completed BOOLEAN DEFAULT FALSE,
+  started_at TIMESTAMPTZ,
+  ended_at TIMESTAMPTZ
+);
+
+CREATE TABLE notifications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  title TEXT NOT NULL,
+  message TEXT NOT NULL,
+  notification_type TEXT NOT NULL,
+  related_exam_id UUID REFERENCES exams(id),
+  scheduled_at TIMESTAMPTZ,
+  read_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE generated_media (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id),
+  media_type TEXT NOT NULL,
+  secure_file_path TEXT,
+  generation_status TEXT NOT NULL,
+  prompt TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE virtual_classrooms (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  school_id UUID NOT NULL REFERENCES schools(id),
+  teacher_id UUID NOT NULL REFERENCES profiles(id),
+  title TEXT NOT NULL,
+  starts_at TIMESTAMPTZ,
+  ends_at TIMESTAMPTZ,
+  meeting_provider TEXT,
+  meeting_reference TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES profiles(id),
+  action TEXT NOT NULL,
+  resource_type TEXT,
+  resource_id UUID,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_students_school
+  ON students(school_id);
+
+CREATE INDEX idx_grades_student
+  ON grades(student_id);
+
+CREATE INDEX idx_exams_student_date
+  ON exams(student_id, exam_date);
+
+CREATE INDEX idx_timetables_student
+  ON timetables(student_id);
+
+CREATE INDEX idx_notifications_student
+  ON notifications(student_id);
+
+
+IMPORTANT:
+
+This is a starter schema, not permission to deploy without additional security work.
+
+Expand it to include:
+
+Parents and guardian relationships.
+Teacher and administrator records.
+School enrollment.
+Academic years.
+School classes.
+Subject and teacher relationships.
+School announcements.
+Transport providers and bus routes.
+Virtual classroom participants.
+Classroom invitations.
+Online attendance.
+Lesson recordings.
+File permissions.
+Consent records.
+Notification preferences.
+AI usage and generation jobs.
+Security events.
+Account deletion requests.
+
+Use appropriate database migrations.
+
+Never store plain-text passwords.
+
+Protect Massar identifiers and identity documents with encryption and strict access control.
+
+Do not store unnecessary identity-document copies indefinitely.
+
+20. DATABASE SECURITY AND ROW-LEVEL SECURITY
+
+Implement PostgreSQL Row-Level Security.
+
+At minimum:
+
+Students can only read their own academic records.
+Students cannot edit official grades.
+Students cannot approve their own verification.
+Parents can access only children with verified guardian relationships.
+Teachers can access only authorized school classes.
+Administrators can manage only their authorized institutions.
+Super administrators require tightly controlled privileges.
+AI services must access only the requesting student's permitted information.
+
+Enable RLS on every table containing private student data.
+
+Create policies for SELECT, INSERT, UPDATE and DELETE separately.
+
+Do not trust student IDs passed from the browser.
+
+Determine the authenticated user on the server.
+
+For example, a student grades policy should verify that the grade belongs to the student linked to the authenticated account.
+
+Use secure database functions and trusted server-side logic for privileged operations.
+
+Test cross-student and cross-school access explicitly.
+
+21. VERIFICATION-BASED APPLICATION ACCESS
+
+Implement a central backend authorization function:
+
+typescript
+async function requireVerifiedStudent(userId: string) {
+  const student = await getStudentByUserId(userId);
+
+  if (!student) {
+    throw new Error("STUDENT_PROFILE_REQUIRED");
+  }
+
+  if (student.verification !== "VERIFIED") {
+    throw new Error("STUDENT_VERIFICATION_REQUIRED");
+  }
+
+  return student;
+}
+
+
+Use this verification guard for:
+
+SKAI.
+Student dashboard.
+Grades.
+Exams.
+Timetable.
+Attendance.
+FutureMe.
+My Week.
+Focus.
+SKAI CREATE.
+Virtual classrooms.
+Other protected student features.
+
+Apply separate authorization policies for parents, teachers and administrators.
+
+Do not treat the example function as the complete security system. Add server-side session validation, database authorization, input validation and error handling.
+
+22. IMPLEMENTATION AND TESTING
+
+Build the platform in stages.
+
+PHASE 1:
+
+Landing page.
+Three languages.
+Registration.
+Authentication.
+Mandatory verification.
+School directory.
+SQL database.
+Student dashboard.
+
+PHASE 2:
+
+Grades.
+Timetable.
+Exams.
+Homework.
+Attendance.
+Notifications.
+
+PHASE 3:
+
+SKAI.
+Personalization.
+AI memory.
+Academic context.
+AI tutoring.
+
+PHASE 4:
+
+SKAI CREATE.
+Image generation.
+Video generation.
+Creative library.
+
+PHASE 5:
+
+FutureMe.
+Exam Guardian.
+My Week.
+Focus.
+
+PHASE 6:
+
+Parents.
+Teachers.
+Administrators.
+Transportation.
+
+PHASE 7:
+
+acade.ma LIVE.
+Virtual classrooms.
+Online attendance.
+Recording permissions.
+
+PHASE 8:
+
+Security audits.
+Performance.
+Accessibility.
+Deployment.
+Production readiness.
+
+Test the following:
+
+Unverified students cannot access SKAI.
+Unverified students cannot access grades.
+Unverified students cannot access the dashboard.
+Verified students can access their own records.
+Students cannot access another student's records.
+Two students with identical names remain separate.
+A student in Agadir cannot see another student's Fes records.
+Students cannot change official grades.
+Parents cannot access unauthorized children.
+Teachers cannot access unauthorized schools.
+Missing academic data is never fabricated.
+English contains no unintended French interface labels.
+Arabic supports RTL.
+Examination notifications open the correct SKAI conversation.
+SKAI memory is private.
+Generated images and videos are private.
+Verification cannot be bypassed by modifying frontend requests.
+
+Do not claim tests have passed unless they have actually been executed.
+
+23. FINAL INSTRUCTIONS TO THE APP BUILDER
+
+Build ACADÉ.MA as a complete, professional, secure and scalable Moroccan educational platform.
+
+The most important requirement is the mandatory student verification gate.
+
+A student must first establish their identity, provide their exact school information and submit the required academic information.
+
+Only after verification may the student enter the protected educational environment.
+
+Once verified, the student receives access to their own academic information, their own grades, their own timetable, their own examinations and their own personalized SKAI assistant.
+
+No random students.
+
+No fake grades.
+
+No mixed-up schools.
+
+No unauthorized academic records.
+
+No fake official integrations.
+
+No decorative buttons pretending to work.
+
+If a feature needs an external API or official school authorization, build the integration properly and clearly indicate what is still required.
+
+Start by generating the complete application architecture, database schema, SQL migrations, authentication system and student verification workflow.
+
+Then implement the working application phase by phase.
+
+ACADÉ.MA — Your school. Your future. Your AI.

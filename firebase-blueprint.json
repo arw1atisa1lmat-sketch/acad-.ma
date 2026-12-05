@@ -1,0 +1,473 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "User profile linked to Firebase Auth UID with role and preferred language.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["BOY", "GIRL"] },
+        "phone": { "type": "string", "maxLength": 30 },
+        "avatarUrl": { "type": "string", "maxLength": 2000 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "fr", "ar"] },
+        "role": { "type": "string", "enum": ["STUDENT", "PARENT", "TEACHER", "SCHOOL_ADMIN", "SUPER_ADMIN"] },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "mfaEnabled": { "type": "boolean" },
+        "consentLaw0908": { "type": "boolean" },
+        "consentRecording": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "firstName", "lastName", "preferredLanguage", "role", "consentLaw0908", "createdAt", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Moroccan educational institution directory entry across 12 regions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "schoolType": { "type": "string", "enum": ["PUBLIC", "PRIVATE", "MISSION"] },
+        "region": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "levels": { "type": "array" },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "schoolType", "region", "city", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student academic identity and mandatory verification state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "schoolType": { "type": "string", "maxLength": 40 },
+        "massarCodeMasked": { "type": "string", "maxLength": 32 },
+        "massarCodeEncrypted": { "type": "string", "maxLength": 512 },
+        "schoolStudentNumber": { "type": "string", "maxLength": 64 },
+        "educationalLevel": { "type": "string", "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 80 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "verification": { "type": "string", "enum": ["NOT_STARTED", "INCOMPLETE", "PENDING", "UNDER_REVIEW", "VERIFIED", "REJECTED", "REQUIRES_CORRECTION"] },
+        "reviewNotes": { "type": "string", "maxLength": 1000 },
+        "reviewerId": { "type": "string", "maxLength": 128 },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "firstName", "lastName", "schoolId", "schoolName", "region", "city", "educationalLevel", "className", "academicYear", "verification", "createdAt", "updatedAt"]
+    },
+    "VerificationSubmission": {
+      "title": "VerificationSubmission",
+      "description": "Student verification document submission metadata.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentType": { "type": "string", "enum": ["STUDENT_ID_PROOF", "STUDENT_CARD", "TIMETABLE", "EXAM_TIMETABLE", "ACADEMIC_REPORT"] },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "enum": ["application/pdf", "image/jpeg", "image/png"] },
+        "fileHash": { "type": "string", "maxLength": 128 },
+        "secureFilePath": { "type": "string", "maxLength": 400 },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "UNDER_REVIEW", "VERIFIED", "REJECTED", "REQUIRES_CORRECTION"] },
+        "reviewNotes": { "type": "string", "maxLength": 1000 },
+        "reviewerId": { "type": "string", "maxLength": 128 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "userId", "schoolId", "documentType", "fileName", "mimeType", "secureFilePath", "verificationStatus", "submittedAt"]
+    },
+    "GradeRecord": {
+      "title": "GradeRecord",
+      "description": "Student assessment or exam grade tied to subject, school, and academic year.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "semester": { "type": "string", "enum": ["S1", "S2", "REGIONAL", "NATIONAL"] },
+        "assessmentName": { "type": "string", "maxLength": 120 },
+        "grade": { "type": "number" },
+        "maximumGrade": { "type": "number" },
+        "coefficient": { "type": "number" },
+        "sourceType": { "type": "string", "enum": ["OFFICIAL_TEACHER", "OFFICIAL_IMPORT", "STUDENT_UPLOADED"] },
+        "isVerified": { "type": "boolean" },
+        "enteredBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "schoolId", "subjectName", "academicYear", "semester", "assessmentName", "grade", "maximumGrade", "sourceType", "isVerified", "createdAt"]
+    },
+    "TimetableEntry": {
+      "title": "TimetableEntry",
+      "description": "Weekly timetable slot for a verified student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "dayOfWeek": { "type": "integer" },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "classroom": { "type": "string", "maxLength": 80 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "sourceType": { "type": "string", "enum": ["OFFICIAL_SCHOOL", "STUDENT_UPLOADED"] },
+        "isVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "subjectName", "dayOfWeek", "startTime", "endTime", "sourceType", "isVerified", "createdAt"]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "Examination schedule entry monitored by Exam Guardian.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "examDate": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "classroom": { "type": "string", "maxLength": 80 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "topics": { "type": "string", "maxLength": 1000 },
+        "preparationStatus": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "READY"] },
+        "isVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "subjectName", "title", "examDate", "preparationStatus", "isVerified", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Student attendance or absence record.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "attendanceDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE", "EXCUSED"] },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "sourceType": { "type": "string", "enum": ["OFFICIAL_TEACHER", "ONLINE_CLASSROOM"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "attendanceDate", "status", "sourceType", "createdAt"]
+    },
+    "HomeworkItem": {
+      "title": "HomeworkItem",
+      "description": "Homework task assigned to a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "completed": { "type": "boolean" },
+        "sourceType": { "type": "string", "enum": ["OFFICIAL_TEACHER", "STUDENT_ADDED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "subjectName", "title", "completed", "sourceType", "createdAt"]
+    },
+    "SkaiPreference": {
+      "title": "SkaiPreference",
+      "description": "SKAI personalization settings per student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "personality": { "type": "string", "maxLength": 60 },
+        "presentation": { "type": "string", "enum": ["BOY", "GIRL"] },
+        "avatarId": { "type": "string", "maxLength": 60 },
+        "chatColor": { "type": "string", "maxLength": 40 },
+        "theme": { "type": "string", "maxLength": 40 },
+        "memoryEnabled": { "type": "boolean" },
+        "academicContextEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "personality", "presentation", "theme", "memoryEnabled", "academicContextEnabled", "updatedAt"]
+    },
+    "SkaiConversation": {
+      "title": "SkaiConversation",
+      "description": "Private SKAI conversation thread owned by a verified student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "relatedExamId": { "type": "string", "maxLength": 128 },
+        "lastMessagePreview": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "title", "createdAt", "updatedAt"]
+    },
+    "SkaiMessage": {
+      "title": "SkaiMessage",
+      "description": "Individual message inside a SKAI conversation.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "sender": { "type": "string", "enum": ["USER", "SKAI"] },
+        "content": { "type": "string", "maxLength": 16000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "conversationId", "sender", "content", "createdAt"]
+    },
+    "SkaiMemory": {
+      "title": "SkaiMemory",
+      "description": "Private AI memory entry owned by a single student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "memoryContent": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "memoryContent", "createdAt", "updatedAt"]
+    },
+    "CareerAssessment": {
+      "title": "CareerAssessment",
+      "description": "FutureMe 100-question career assessment state and recommendations.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "answers": { "type": "object" },
+        "answeredCount": { "type": "integer" },
+        "recommendations": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "answers", "answeredCount", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "My Week study task or personal activity.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["STUDY", "HOMEWORK", "SPORT", "PERSONAL", "REST"] },
+        "dayOfWeek": { "type": "integer" },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "title", "category", "dayOfWeek", "startTime", "durationMinutes", "completed", "createdAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "ACADÉ.MA Focus Pomodoro session record.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "durationMinutes": { "type": "integer" },
+        "sessionType": { "type": "string", "enum": ["STUDY", "SHORT_BREAK", "LONG_BREAK"] },
+        "completed": { "type": "boolean" },
+        "startedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "durationMinutes", "sessionType", "completed", "startedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Exam Guardian and system notifications per student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "maxLength": 600 },
+        "notificationType": { "type": "string", "enum": ["EXAM_REMINDER", "VERIFICATION", "ANNOUNCEMENT", "CLASSROOM"] },
+        "relatedExamId": { "type": "string", "maxLength": 128 },
+        "daysBefore": { "type": "integer" },
+        "dedupeKey": { "type": "string", "maxLength": 160 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "title", "message", "notificationType", "read", "createdAt"]
+    },
+    "GeneratedMediaItem": {
+      "title": "GeneratedMediaItem",
+      "description": "Private SKAI CREATE image or video metadata.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "style": { "type": "string", "maxLength": 80 },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "dataUrl": { "type": "string", "maxLength": 900000 },
+        "favorite": { "type": "boolean" },
+        "generationStatus": { "type": "string", "enum": ["COMPLETED", "FAILED", "PENDING"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "title", "mediaType", "prompt", "favorite", "generationStatus", "createdAt"]
+    },
+    "VirtualClassroom": {
+      "title": "VirtualClassroom",
+      "description": "ACADÉ.MA LIVE virtual classroom session scoped to a school.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 180 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 80 },
+        "startsAt": { "type": "string", "maxLength": 40 },
+        "meetingProvider": { "type": "string", "maxLength": 60 },
+        "roomCode": { "type": "string", "maxLength": 64 },
+        "recordingConsentRequired": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "teacherId", "teacherName", "title", "subjectName", "roomCode", "recordingConsentRequired", "isActive", "createdAt"]
+    },
+    "GuardianLink": {
+      "title": "GuardianLink",
+      "description": "Verified parent-to-student relationship link.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "REVOKED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "studentId", "schoolId", "status", "createdAt"]
+    },
+    "SchoolAnnouncement": {
+      "title": "SchoolAnnouncement",
+      "description": "Official announcement scoped to a single school.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "authorUid", "authorName", "title", "body", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and verification audit trail.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "resourceType": { "type": "string", "maxLength": 80 },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "resourceType", "resourceId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Private user profiles keyed by Firebase Auth UID."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Moroccan school directory across all 12 regions."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student verification status and institutional association."
+    },
+    "/verification_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/VerificationSubmission" },
+      "description": "Student identification and academic verification documents."
+    },
+    "/students/{studentId}/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Verified and uploaded student grade records."
+    },
+    "/students/{studentId}/timetables/{entryId}": {
+      "schema": { "$ref": "#/entities/TimetableEntry" },
+      "description": "Student weekly timetable slots."
+    },
+    "/students/{studentId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "Student examination schedule."
+    },
+    "/students/{studentId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Student attendance and absence records."
+    },
+    "/students/{studentId}/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkItem" },
+      "description": "Student homework items."
+    },
+    "/students/{studentId}/skai_preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/SkaiPreference" },
+      "description": "SKAI personalization preferences."
+    },
+    "/students/{studentId}/skai_conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/SkaiConversation" },
+      "description": "Private SKAI conversation threads."
+    },
+    "/students/{studentId}/skai_conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SkaiMessage" },
+      "description": "Private SKAI messages inside a conversation."
+    },
+    "/students/{studentId}/skai_memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/SkaiMemory" },
+      "description": "Private SKAI memories."
+    },
+    "/students/{studentId}/career_assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/CareerAssessment" },
+      "description": "FutureMe career questionnaire answers and recommendations."
+    },
+    "/students/{studentId}/study_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "My Week study planner tasks."
+    },
+    "/students/{studentId}/focus_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "ACADÉ.MA Focus Pomodoro sessions."
+    },
+    "/students/{studentId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Exam Guardian and institutional notifications."
+    },
+    "/students/{studentId}/generated_media/{mediaId}": {
+      "schema": { "$ref": "#/entities/GeneratedMediaItem" },
+      "description": "Private SKAI CREATE library items."
+    },
+    "/virtual_classrooms/{classroomId}": {
+      "schema": { "$ref": "#/entities/VirtualClassroom" },
+      "description": "ACADÉ.MA LIVE virtual classroom sessions."
+    },
+    "/guardian_links/{linkId}": {
+      "schema": { "$ref": "#/entities/GuardianLink" },
+      "description": "Authorized parent-to-student relationships."
+    },
+    "/school_announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/SchoolAnnouncement" },
+      "description": "School-scoped announcements."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Security and verification audit trail."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ACADÉ.MA",
+  "description": "Your school. Your future. Your AI. Independent Moroccan educational platform with mandatory student verification, Massar-style academic records, and SKAI personal intelligence.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
